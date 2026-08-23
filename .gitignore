@@ -16,5 +16,6 @@ reencode.sh
 node_modules/
 .vercel/
 .claude/
+*-original.mp4
 
 .vercel
