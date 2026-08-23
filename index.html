@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALDI PORTOFOLIO</title>
+  <meta name="description" content="Front-End Developer, Experienced in 10+ web and mobile applications." />
+
+  <!-- Fonts: Anton (display), Space Grotesk (body), Bangers (onomatopoeia only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PRELOADER — comic cover while both scrub videos buffer
+  ============================================================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__frame">
+      <span class="loader__issue">ISSUE&nbsp;#01</span>
+      <h2 class="loader__title">ALDI PORTOFOLIO</h2>
+      <div class="loader__bar"><i id="loaderBar"></i></div>
+      <span class="loader__pct" id="loaderPct">0%</span>
+    </div>
+  </div>
+
+  <!-- Film grain overlay (whole page) -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Scroll progress hairline -->
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- Web thread — left-edge flowing scroll progress -->
+  <div class="thread" aria-hidden="true">
+    <i class="thread__fill" id="threadFill"></i>
+    <span class="thread__bead" id="threadBead"></span>
+  </div>
+
+  <!-- Story rail — section indicator + quick jumps (desktop) -->
+  <nav class="rail" id="rail" aria-label="Story progress">
+    <button type="button" class="rail__dot" data-rail="origin"><span class="rail__label">ORIGIN</span><i></i></button>
+    <button type="button" class="rail__dot" data-rail="m1"><span class="rail__label">MISSION&nbsp;01</span><i></i></button>
+    <button type="button" class="rail__dot" data-rail="m2"><span class="rail__label">MISSION&nbsp;02</span><i></i></button>
+    <button type="button" class="rail__dot" data-rail="m3"><span class="rail__label">MISSION&nbsp;03</span><i></i></button>
+    <button type="button" class="rail__dot" data-rail="m4"><span class="rail__label">EXPERIENCE</span><i></i></button>
+    <button type="button" class="rail__dot" data-rail="signal"><span class="rail__label">SIGNAL</span><i></i></button>
+  </nav>
+
+  <!-- ============================================================
+       FIXED CHROME — monogram + contact pill
+  ============================================================= -->
+  <header class="chrome">
+    <a class="chrome__logo" href="#top" aria-label="Back to top">
+      <span>ALDI</span><em>/</em><span class="chrome__nv">PORTOFOLIO</span>
+    </a>
+    <div class="chrome__actions">
+      <button type="button" class="chrome__sound" id="soundToggle" aria-label="Toggle music" title="Toggle music">
+        <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+      <a class="chrome__cta magnetic" href="#contact">
+        <span class="magnetic__inner">Contact</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================================================
+         ACT I — HERO. Pinned stage, scroll-scrubbed mask-crack video,
+         three-phrase intro synced to the footage.
+    ============================================================= -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__stage" id="heroStage">
+
+        <video
+          id="heroVideo"
+          class="hero__video"
+          src="assets/video/hero-scrub.mp4"
+          poster="assets/img/hero-0.jpg"
+          muted playsinline preload="auto"
+        ></video>
+
+        <!-- Parallax layer: BACK — drifting halftone field -->
+        <div class="hero__layer hero__layer--back" data-depth="back" aria-hidden="true"></div>
+
+        <!-- Parallax layer: MID — floating comic shards -->
+        <div class="hero__layer hero__layer--mid" data-depth="mid" aria-hidden="true">
+          <span class="shard shard--a"></span>
+          <span class="shard shard--b"></span>
+          <span class="shard shard--c"></span>
+          <span class="shard shard--d"></span>
+        </div>
+
+        <!-- Phrase sequence -->
+        <div class="hero__copy">
+          <p class="hero__phrase hero__phrase--1" id="phrase1">
+            <span class="caption-box">Hi, I’m Aldi…</span>
+          </p>
+
+          <div class="hero__phrase hero__phrase--3" id="phrase3">
+            <p class="hero__pre">…and I’m</p>
+            <h1 class="hero__alias glitchable" data-text="FRONT-END DEVELOPER">FRONT-END DEVELOPER</h1>
+            <p class="hero__role">Experienced in developing 10+ web and mobile applications using modern technologies, including Laravel, JavaScript, TypeScript, MySQL, and Flutter.</p>
+          </div>
+        </div>
+
+        <!-- Parallax layer: FRONT — ink strokes, fastest movers -->
+        <div class="hero__layer hero__layer--front" data-depth="front" aria-hidden="true">
+          <span class="stroke stroke--a"></span>
+          <span class="stroke stroke--b"></span>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="hero__hint" id="heroHint" aria-hidden="true">
+          <span>Scroll</span><i></i>
+        </div>
+
+        <!-- Freeze-flash element reused across the site -->
+        <div class="flash" id="heroFlash" aria-hidden="true"></div>
+
+        <!-- Fade-to-ink: dissolves the hero's last frames into the next act -->
+        <div class="hero__fade" id="heroFade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INTERLUDE — angled marquee divider between the two reels
+    ============================================================= -->
+    <section class="interlude" aria-hidden="true">
+      <div class="interlude__belt">
+        <div class="belt__track" id="beltTrack">
+          <span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT II — MISSIONS. One long pinned scrub of the action reel,
+         interrupted by three comic freeze-frames.
+    ============================================================= -->
+    <section class="missions" id="missions" aria-label="Selected work">
+      <div class="missions__stage" id="missionsStage">
+
+        <video
+          id="allVideo"
+          class="missions__video"
+          src="assets/video/all-scrub.mp4"
+          muted playsinline preload="auto"
+        ></video>
+
+        <!-- Comic treatment layers (fade in on freeze) -->
+        <div class="halftone" id="halftone" aria-hidden="true"></div>
+        <div class="misprint" id="misprint" aria-hidden="true"></div>
+        <div class="flash" id="missionFlash" aria-hidden="true"></div>
+
+        <!-- ——— PANEL 01 · wall-run ——— -->
+        <!-- NOTE: project copy below is placeholder — swap titles/links for real case studies -->
+        <article class="panel panel--01" data-panel="0">
+          <div class="panel__frame">
+            <header class="panel__eyebrow">
+              <span class="caption-box caption-box--tilt">MISSION 01 EXPERIENCE</span>
+            </header>
+            <h3 class="panel__title" data-split>MY EXPERIENCE</h3>
+            <p class="panel__desc">
+              I have experience in technology development, digital design, and
+              project collaboration through academic and professional activities.
+            </p>
+            <a class="panel__cta magnetic" href="#experience"><span class="magnetic__inner">KONEKSIKAN</span></a>
+          </div>
+          <span class="pow" aria-hidden="true">THWIP!</span>
+        </article>
+
+        <!-- ——— PANEL 02 · street sprint ——— -->
+        <article class="panel panel--02" data-panel="1">
+          <div class="panel__frame">
+            <header class="panel__eyebrow">
+              <span class="caption-box caption-box--tilt">MISSION 02 — PROJECT</span>
+            </header>
+            <h3 class="panel__title" data-split>MY PROJECT</h3>
+            <p class="panel__desc">
+              Through my experience developing 10+ websites and applications,
+              I have been involved in various development stages, including concept
+              planning, user interface design, feature implementation, and system
+              testing.
+            </p>
+            <a class="panel__cta magnetic" href="#contact"><span class="magnetic__inner">Read case file →</span></a>
+          </div>
+          <span class="pow pow--red" aria-hidden="true">VRRM!</span>
+        </article>
+
+        <!-- ——— PANEL 03 · above the clouds · arsenal ——— -->
+        <article class="panel panel--03" data-panel="2">
+          <div class="panel__frame panel__frame--wide">
+            <header class="panel__eyebrow">
+              <span class="caption-box caption-box--tilt">MISSION 03 — CERTIFICATE</span>
+            </header>
+            <h3 class="panel__title" data-split>MY CERTIFICATE</h3>
+            <p class="panel__desc">
+              The certifications I have earned reflect my commitment to
+              continuously developing my technical and professional skills
+              through continuous learning in the technology field.
+            </p>
+            <a class="panel__cta magnetic" href="#contact"><span class="magnetic__inner">Read case file →</span></a>
+          </div>
+          <span class="pow pow--cyan" aria-hidden="true">SHAZAM!</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INTERLUDE 2 — white marquee divider before spacer
+    ============================================================= -->
+    <section class="interlude interlude--white" aria-hidden="true">
+      <div class="interlude__belt interlude__belt--white">
+        <div class="belt__track belt__track--white" id="beltTrackWhite">
+          <span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT III — EXPERIENCE. One pinned scrub of the experience reel,
+         interrupted by three comic freeze-frames.
+    ============================================================= -->
+    <section class="experience" id="experience" aria-label="Experience">
+      <div class="experience__stage" id="experienceStage">
+
+        <video
+          id="expVideo"
+          class="experience__video"
+          src="assets/video/experience-scrub.mp4"
+          poster="assets/img/exp-poster.jpg"
+          muted playsinline preload="auto"
+        ></video>
+
+        <!-- Comic treatment layers (fade in on freeze) -->
+        <div class="halftone" id="expHalftone" aria-hidden="true"></div>
+        <div class="misprint" id="expMisprint" aria-hidden="true"></div>
+        <div class="flash" id="expFlash" aria-hidden="true"></div>
+
+        <!-- ——— PANEL 01 — COMMUNITY SERVICE ——— -->
+        <article class="panel exp-panel--01" data-panel="0">
+          <div class="panel__frame">
+            <header class="panel__eyebrow">
+              <span class="caption-box caption-box--tilt">EXPERIENCE 01 — COMMUNITY SERVICE PROGRAM</span>
+            </header>
+            <h3 class="panel__title" data-split>COMMUNITY SERVICE</h3>
+            <p class="panel__org">Universitas Kuningan | Ciampel Village, Kersana, Brebes</p>
+            <p class="panel__date">July 2026 – August 2026</p>
+            <ul class="panel__list">
+              <li>Managed Instagram and TikTok as digital media platforms for activity publication and documentation during the KKN program.</li>
+              <li>Created digital content covering community activities, UMKM development, group activities, and program documentation.</li>
+              <li>Designed the KKN group visual identity logo using Canva by incorporating the characteristics and identity of Ciampel Village.</li>
+              <li>Designed the KKN book cover by combining photography, illustration, typography, and program information.</li>
+              <li>Designed UMKM product packaging for Kripsang Chuy (Chocolate &amp; Balado variants), including branding, mascot design, product information, nutritional information, and packaging mockups.</li>
+              <li>Supported the documentation and publication process through visual content creation and social media management.</li>
+            </ul>
+          </div>
+          <span class="pow" aria-hidden="true">THWIP!</span>
+        </article>
+
+        <!-- ——— PANEL 02 — WEB DEVELOPER ——— -->
+        <article class="panel exp-panel--02" data-panel="1">
+          <div class="panel__frame">
+            <header class="panel__eyebrow">
+              <span class="caption-box caption-box--tilt">EXPERIENCE 02 — INTERNSHIP / PRACTICAL WORK EXPERIENCE</span>
+            </header>
+            <h3 class="panel__title" data-split>WEB DEVELOPER</h3>
+            <p class="panel__org">Shympony Cafe | Ciawigebang, Kuningan, West Java</p>
+            <p class="panel__date">September 2025 – January 2026</p>
+            <ul class="panel__list">
+              <li>Developed a full-stack web-based system for café ordering and operational management using <strong>Laravel, MySQL, and Bootstrap</strong>.</li>
+              <li>Analyzed user requirements, designed database structures, implemented system features, and performed functional testing.</li>
+              <li>Built 8+ main features including menu management, checkout, transactions, vouchers, feedback, dashboard, reports, and staff management.</li>
+              <li>Implemented <strong>RFM (Recency, Frequency, Monetary) analysis</strong> to support customer segmentation and generate business insights.</li>
+              <li>Developed sales and best-selling product dashboards to help monitor café performance and support decision-making.</li>
+              <li>Collaborated throughout the development process, including feature implementation, debugging, UI optimization, and responsive design improvements.</li>
+              <li>Created project documentation and reports covering system development processes, implemented features, testing results, and system evaluation.</li>
+            </ul>
+          </div>
+          <span class="pow pow--red" aria-hidden="true">VRRM!</span>
+        </article>
+
+        <!-- ——— PANEL 03 — CFD ENGINEERING ——— -->
+        <article class="panel exp-panel--03" data-panel="2">
+          <div class="panel__frame panel__frame--wide">
+            <header class="panel__eyebrow">
+              <span class="caption-box caption-box--tilt">EXPERIENCE 03 — COMPUTATIONAL FLUID DYNAMICS (CFD)</span>
+            </header>
+            <h3 class="panel__title" data-split>ENGINEERING SIM</h3>
+            <p class="panel__org">Independent Study Program (MSIB) | Kuningan, West Java</p>
+            <p class="panel__date">September 2024 – December 2024</p>
+            <ul class="panel__list">
+              <li>Completed fundamental learning topics in Computational Fluid Dynamics (CFD) and applied engineering simulation concepts.</li>
+              <li>Performed geometry modeling, mesh generation, and CFD simulation using <strong>Autodesk Inventor and ANSYS Fluent</strong>.</li>
+              <li>Analyzed fluid flow behavior by evaluating pressure distribution and velocity patterns based on simulation results.</li>
+              <li>Applied knowledge of fluid statics, fluid kinematics, governing equations, and dimensional analysis in engineering simulation problems.</li>
+              <li>Served as <strong>Team Leader</strong> in the capstone project by coordinating task distribution, monitoring project progress, and ensuring project completion.</li>
+              <li>Collaborated with team members to develop technical reports and present simulation results according to project objectives.</li>
+            </ul>
+          </div>
+          <span class="pow pow--cyan" aria-hidden="true">SHAZAM!</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         OUTRO / CONTACT — normal flow, after the clouds
+    ============================================================= -->
+    <section class="contact" id="contact" aria-label="Contact">
+      <p class="contact__continued"><span class="caption-box">TO BE CONTINUED…</span></p>
+      <h2 class="contact__title" data-split>EVERY CITY NEEDS<br />A DEVELOPER</h2>
+      <p class="contact__sub">Got a mission? Signal me.</p>
+      <a class="contact__mail magnetic" data-text="aldimuhammadakbar07@gmail.com" href="mailto:aldimuhammadakbar07@gmail.com">
+        <span class="magnetic__inner">aldimuhammadakbar07@gmail.com</span>
+      </a>
+      <footer class="footer">
+        <span>© 2026 Aldi Muhammad Akbar</span>
+        <span class="footer__mono">AP</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/music/sunflower.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- GSAP + ScrollTrigger + Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

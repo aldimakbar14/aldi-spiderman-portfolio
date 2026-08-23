@@ -1,0 +1,18 @@
+# Large source videos (scrub versions in assets/ are committed)
+/*.mp4
+
+# Audio
+/*.mp3
+
+# Source image frames (scrubbed to assets/video/experience-scrub.mp4)
+experience/
+
+# Misc
+__MACOSX/
+Spiderman Experience.png
+C:Users*
+reencode.bat
+reencode.sh
+node_modules/
+.vercel/
+.claude/
