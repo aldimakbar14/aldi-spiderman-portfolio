@@ -46,6 +46,8 @@
     <button type="button" class="rail__dot" data-rail="m2"><span class="rail__label">MISSION&nbsp;02</span><i></i></button>
     <button type="button" class="rail__dot" data-rail="m3"><span class="rail__label">MISSION&nbsp;03</span><i></i></button>
     <button type="button" class="rail__dot" data-rail="m4"><span class="rail__label">EXPERIENCE</span><i></i></button>
+    <button type="button" class="rail__dot" data-rail="m5"><span class="rail__label">PROJECTS</span><i></i></button>
+    <button type="button" class="rail__dot" data-rail="m6"><span class="rail__label">CERTIFICATES</span><i></i></button>
     <button type="button" class="rail__dot" data-rail="signal"><span class="rail__label">SIGNAL</span><i></i></button>
   </nav>
 
@@ -161,8 +163,8 @@
         <video
           id="allVideo"
           class="missions__video"
-          src="assets/video/all-scrub.mp4"
-          muted playsinline preload="auto"
+          data-src="assets/video/all-scrub.mp4"
+          muted playsinline preload="none"
         ></video>
 
         <!-- Comic treatment layers (fade in on freeze) -->
@@ -251,10 +253,16 @@
         <video
           id="expVideo"
           class="experience__video"
-          src="assets/video/experience-scrub.mp4"
+          data-src="assets/video/experience-scrub.mp4"
           poster="assets/img/exp-poster.jpg"
-          muted playsinline preload="auto"
+          muted playsinline preload="none"
         ></video>
+
+        <!-- Cinematic Spider-Man hero treatment behind the experience panels -->
+        <div class="experience__spotlight" aria-hidden="true"></div>
+        <div class="experience__label">
+          <span class="caption-box caption-box--tilt">EXPERIENCE — SELECTED WORK</span>
+        </div>
 
         <!-- Comic treatment layers (fade in on freeze) -->
         <div class="halftone" id="expHalftone" aria-hidden="true"></div>
@@ -329,8 +337,213 @@
     </section>
 
     <!-- ============================================================
-         OUTRO / CONTACT — normal flow, after the clouds
+         INTERLUDE 2 — white marquee divider after Experience
     ============================================================= -->
+    <section class="interlude interlude--white" aria-hidden="true">
+      <div class="interlude__belt interlude__belt--white">
+        <div class="belt__track belt__track--white" id="beltTrackWhite">
+          <span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+          ><span>FRONT-END DEVELOPER&nbsp;·&nbsp;KUNINGAN&nbsp;·&nbsp;ALDI MUHAMMAD AKBAR&nbsp;·&nbsp;BACHELOR&nbsp;OF&nbsp;INFORMATION&nbsp;SYSTEMS&nbsp;·&nbsp;</span
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT IV — PROJECTS. Pinned scrub of the projects reel,
+         Spiderman in centre, 5 project cards scattered around edges.
+    ============================================================= -->
+    <section class="projects" id="projects" aria-label="Projects">
+      <div class="projects__stage" id="projectsStage">
+
+        <video
+          id="projVideo"
+          class="projects__video"
+          data-src="assets/video/projects-scrub.mp4"
+          poster="assets/img/proj-poster.jpg"
+          muted playsinline preload="none"
+        ></video>
+
+        <!-- Cinematic hero treatment behind the project cards -->
+        <div class="projects__spotlight" aria-hidden="true"></div>
+        <div class="halftone" id="projHalftone" aria-hidden="true"></div>
+        <div class="misprint" id="projMisprint" aria-hidden="true"></div>
+        <div class="flash" id="projFlash" aria-hidden="true"></div>
+
+        <!-- Section label -->
+        <div class="projects__label">
+          <span class="caption-box caption-box--tilt">CASE FILES — SELECTED WORK</span>
+        </div>
+
+        <!-- ——— PROJECT CARD 01 · top-left ——— -->
+        <article class="pj-card pj-card--01" data-project="0">
+          <div class="pj-card__frame">
+            <div class="pj-card__img">
+              <img src="RM NEW Saung Ema.webp" alt="RM New Saung Ema" loading="lazy" />
+            </div>
+            <div class="pj-card__body">
+              <h3 class="pj-card__title" data-split>RM NEW SAUNG EMA</h3>
+              <p class="pj-card__desc">
+                A complete e-commerce and reservation system with food ordering,
+                table/hall/wedding reservations, Midtrans payment integration,
+                order tracking, admin management, dashboard, and role-based access.
+              </p>
+              <a class="pj-card__cta magnetic" href="https://saungema.biz.id/" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">Read case file →</span></a>
+            </div>
+          </div>
+          <div class="pj-card__spider" aria-hidden="true">
+            <div class="pj-card__spider-web"></div>
+          </div>
+        </article>
+
+        <!-- ——— PROJECT CARD 02 · top-right ——— -->
+        <article class="pj-card pj-card--02" data-project="1">
+          <div class="pj-card__frame">
+            <div class="pj-card__img">
+              <img src="Padelazo.webp" alt="Padelazo" loading="lazy" />
+            </div>
+            <div class="pj-card__body">
+              <h3 class="pj-card__title" data-split>PADELAZO</h3>
+              <p class="pj-card__desc">
+                This website is designed to introduce Padelazo and make it easier
+                for customers to obtain information and make padel court
+                reservations online.
+              </p>
+              <a class="pj-card__cta magnetic" href="https://superb-chimera-4866d9.netlify.app/" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">Read case file →</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ——— PROJECT CARD 03 · mid-left ——— -->
+        <article class="pj-card pj-card--03" data-project="2">
+          <div class="pj-card__frame">
+            <div class="pj-card__img">
+              <img src="OISHII.webp" alt="OISHII Ramen" loading="lazy" />
+            </div>
+            <div class="pj-card__body">
+              <h3 class="pj-card__title" data-split>OISHII RAMEN</h3>
+              <p class="pj-card__desc">
+                A Japanese restaurant website designed as a digital information
+                and promotional tool with a modern design and strong visuals.
+                The website displays restaurant information, ramen menus, owner
+                profiles, and customer testimonials all in one platform.
+              </p>
+              <a class="pj-card__cta magnetic" href="https://ramen-app-r2b9-three.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">Read case file →</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ——— PROJECT CARD 04 · mid-right ——— -->
+        <article class="pj-card pj-card--04" data-project="3">
+          <div class="pj-card__frame">
+            <div class="pj-card__img">
+              <img src="BOOTHALDI.webp" alt="Boothaldi" loading="lazy" />
+            </div>
+            <div class="pj-card__body">
+              <h3 class="pj-card__title" data-split>BOOTHALDI</h3>
+              <p class="pj-card__desc">
+                The BOOTHALDI website is designed as a digital photo booth
+                platform that allows users to take, edit, and organize photos
+                directly through a browser, with a modern, playful, and bold
+                concept.
+              </p>
+              <a class="pj-card__cta magnetic" href="https://boothaldi.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="magnetic__inner">Read case file →</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ——— PROJECT CARD 05 · bottom-center ——— -->
+        <article class="pj-card pj-card--05" data-project="4">
+          <div class="pj-card__frame">
+            <div class="pj-card__img">
+              <img src="Aldi Hanmi Delights.webp" alt="Aldi Hanmi Delights" loading="lazy" />
+            </div>
+            <div class="pj-card__body">
+              <h3 class="pj-card__title" data-split>ALDI HANMI DELIGHTS</h3>
+              <p class="pj-card__desc">
+                This app is designed as a digital platform to support the ordering
+                and management of food products, featuring a restaurant concept
+                that showcases Korean and American flavors.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- certificate archive divider, matching the existing moving belts -->
+    <section class="interlude interlude--white" aria-hidden="true">
+      <div class="interlude__belt interlude__belt--white">
+        <div class="belt__track belt__track--white" id="beltTrackCertificate">
+          <span>BACHELOR OF INFORMATION SYSTEMS&nbsp;·&nbsp;FRONT-END DEVELOPMENT&nbsp;·&nbsp;</span
+          ><span>BACHELOR OF INFORMATION SYSTEMS&nbsp;·&nbsp;FRONT-END DEVELOPMENT&nbsp;·&nbsp;</span
+          ><span>BACHELOR OF INFORMATION SYSTEMS&nbsp;·&nbsp;FRONT-END DEVELOPMENT&nbsp;·&nbsp;</span
+          ><span>BACHELOR OF INFORMATION SYSTEMS&nbsp;·&nbsp;FRONT-END DEVELOPMENT&nbsp;·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT V — CERTIFICATE ARCHIVE
+    ============================================================= -->
+    <section class="projects-next" id="projects-next" aria-label="Certificates">
+      <div class="projects-next__stage" id="projectsNextStage">
+        <video id="projectsNextVideo" class="projects-next__video"
+          data-src="assets/video/projects-continued-scrub.mp4"
+          poster="assets/img/projects-continued-poster.jpg"
+          muted playsinline preload="none"></video>
+        <div class="projects-next__shade" aria-hidden="true"></div>
+        <div class="halftone" id="certHalftone" aria-hidden="true"></div>
+        <div class="misprint" id="certMisprint" aria-hidden="true"></div>
+        <div class="flash" id="certFlash" aria-hidden="true"></div>
+
+        <div class="projects-next__label">
+          <small>SPIDER-VERSE // CERTIFICATES</small>
+          <span class="caption-box caption-box--tilt">CERTIFICATE ARCHIVE</span>
+        </div>
+
+        <div class="projects-next__cards">
+          <article class="projects-next__card projects-next__card--uept">
+            <div class="projects-next__card-frame">
+              <div class="projects-next__card-image"><img src="UNIKU ENGLISH PROFICIENCY TEST (UEPT).webp" alt="UNIKU English Proficiency Test certificate" loading="lazy" /></div>
+              <div class="projects-next__card-body">
+                <h3>UNIKU ENGLISH PROFICIENCY TEST (UEPT)</h3>
+                <p><strong>Score: 540/677 | April 2028</strong><br />Demonstrated English proficiency in Listening, Structure, and Reading Comprehension.</p>
+              </div>
+            </div>
+          </article>
+          <article class="projects-next__card">
+            <div class="projects-next__card-frame">
+              <div class="projects-next__card-image"><img src="Html and CSS.webp" alt="Information Technology Specialist HTML and CSS certificate" loading="lazy" /></div>
+              <div class="projects-next__card-body">
+                <h3>INFORMATION TECHNOLOGY SPECIALIST (ITS) CERTIFICATION — HTML AND CSS</h3>
+                <p class="projects-next__description"><strong>Certiport | Pearson VUE</strong><br /><span class="projects-next__date">August 2025 – August 2030</span><br />Demonstrated proficiency in HTML and CSS fundamentals, including web page structure, styling, layout design, responsive web development, and implementation of front-end interfaces.</p>
+                <a href="#projects-next">VIEW CERTIFICATE →</a>
+              </div>
+            </div>
+          </article>
+          <article class="projects-next__card">
+            <div class="projects-next__card-frame">
+              <div class="projects-next__card-image"><img src="MSIB.webp" alt="MSIB Independent Study Program Computational Fluid Dynamics certificate" loading="lazy" /></div>
+              <div class="projects-next__card-body">
+                <h3>INDEPENDENT STUDY PROGRAM – COMPUTATIONAL FLUID DYNAMICS (CFD)</h3>
+                <p><strong>CADFEM Indonesia | MSIB Independent Campus Batch 7</strong><br /><span class="projects-next__date">September – December 2024</span><br />Completed certified training in CFD simulation, including fluid flow analysis, engineering modeling, mesh generation, and simulation using ANSYS Fluent and Autodesk Inventor.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section class="contact" id="contact" aria-label="Contact">
       <p class="contact__continued"><span class="caption-box">TO BE CONTINUED…</span></p>
       <h2 class="contact__title" data-split>EVERY CITY NEEDS<br />A DEVELOPER</h2>
@@ -340,14 +553,13 @@
       </a>
       <footer class="footer">
         <span>© 2026 Aldi Muhammad Akbar</span>
-        <span class="footer__mono">AP</span>
       </footer>
     </section>
 
   </main>
 
   <!-- Background music -->
-  <audio id="bgMusic" loop preload="auto">
+  <audio id="bgMusic" loop preload="none">
     <source src="assets/music/sunflower.mp3" type="audio/mpeg" />
   </audio>
 

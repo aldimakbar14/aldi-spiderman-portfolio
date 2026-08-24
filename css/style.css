@@ -730,6 +730,97 @@ a { color: inherit; text-decoration: none; }
 
 .pow--cyan { color: var(--cyan); }
 
+.experience .exp-panel--01 {
+  align-items: flex-start;
+  padding-top: clamp(10rem, 22vh, 14rem);
+}
+.experience .exp-panel--01 .panel__frame {
+  margin-top: 0;
+}
+
+/* Experience cards share the Projects card UI: darker dossier surface,
+   comic border treatment, and the same red/cyan depth accents. */
+.experience .panel__frame {
+  position: relative;
+  z-index: 5;
+  width: min(500px, 52vw);
+  max-height: min(72vh, 620px);
+  background:
+    linear-gradient(135deg, rgba(194, 43, 58, 0.2), transparent 28%),
+    linear-gradient(315deg, rgba(225, 79, 255, 0.12), transparent 30%),
+    rgba(12, 10, 18, 0.94);
+  border: 3px solid var(--paper);
+  box-shadow: 10px 12px 0 rgba(12, 10, 18, 0.9),
+              10px 12px 0 3px var(--venom),
+              0 0 34px rgba(225, 79, 255, 0.22);
+  padding: 1.3rem 1.5rem 1.5rem;
+  backdrop-filter: blur(5px);
+  transform: rotate(-1deg);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--crimson) transparent;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+.experience .panel__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: radial-gradient(circle, var(--paper) 1px, transparent 1.4px);
+  background-size: 8px 8px;
+  mix-blend-mode: screen;
+}
+.experience .panel__frame::after {
+  content: "";
+  position: absolute;
+  width: 140%;
+  height: 2px;
+  top: 31%;
+  left: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--crimson), var(--venom), transparent);
+  box-shadow: 0 70px 0 rgba(53, 214, 232, 0.32);
+  transform: rotate(-7deg);
+  opacity: 0.65;
+}
+.experience .panel__frame > * {
+  position: relative;
+  z-index: 1;
+}
+.experience .panel__frame:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.015);
+  box-shadow: 14px 18px 0 rgba(12, 10, 18, 0.9),
+              14px 18px 0 3px var(--crimson),
+              0 0 46px rgba(225, 79, 255, 0.35);
+}
+.experience .panel__eyebrow {
+  margin-bottom: 1rem;
+}
+.experience .panel__eyebrow .caption-box {
+  max-width: 100%;
+  font-size: clamp(0.62rem, 0.9vw, 0.78rem);
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  white-space: nowrap;
+  border-color: var(--crimson);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+.experience .panel__title {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.1;
+  white-space: normal;
+  text-shadow: 3px 3px 0 var(--crimson),
+               -1px -1px 0 rgba(225, 79, 255, 0.4);
+}
+.experience .panel__list li::before {
+  content: "◆";
+  font-size: 0.55em;
+  top: 0.25em;
+}
+
 /* Experience panel onomatopoeia — pushed to opposite corners so they never cover text */
 .exp-panel--01 .pow { bottom: 6%; right: 4%; top: auto; font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
 .exp-panel--02 .pow { bottom: 6%; left: 4%; top: auto; font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
@@ -759,13 +850,190 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   background: var(--ink);
   contain: layout style;
+  isolation: isolate;
 }
 
+/* Cinematic vignette — dark edges, centre open for Spider-Man */
+.experience__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 90% 85% at 50% 42%,
+      transparent 18%,
+      rgba(12, 10, 18, 0.2) 35%,
+      rgba(12, 10, 18, 0.6) 60%,
+      rgba(12, 10, 18, 0.94) 100%
+    );
+  mix-blend-mode: multiply;
+}
+
+/* Red-blue Spider-Man poster colour wash */
+.experience__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(194, 43, 58, 0.14) 0%,
+      transparent 35%,
+      transparent 65%,
+      rgba(53, 214, 232, 0.1) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 10, 18, 0.35) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(12, 10, 18, 0.55) 100%
+    );
+  mix-blend-mode: screen;
+}
+
+/* Spider-Man spotlight glow at centre */
+.experience__stage > .experience__spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 45% at 50% 40%,
+    rgba(225, 79, 255, 0.08) 0%,
+    rgba(194, 43, 58, 0.04) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Cinematic colour grade */
 .experience__video {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 50% 38%;
+  filter: contrast(1.1) saturate(1.2) brightness(0.92);
+}
+
+/* Freeze treatments sit above vignette but below panels */
+.experience__stage > .experience__spotlight {
+  z-index: 1;
+}
+.experience__stage > .halftone,
+.experience__stage > .misprint {
+  z-index: 4;
+}
+.experience__stage > .flash {
+  z-index: 6;
+}
+
+/* ---- Spider-Verse / Experience Archive label ---- */
+.experience__label {
+  position: absolute;
+  z-index: 8;
+  top: clamp(4.5rem, 8vh, 6rem);
+  left: clamp(1.2rem, 4vw, 4rem);
+  max-width: calc(100% - 2 * clamp(1.2rem, 4vw, 4rem));
+  filter: drop-shadow(5px 6px 0 rgba(12, 10, 18, 0.9));
+}
+.experience__label::before {
+  content: "SPIDER-VERSE // EXPERIENCE ARCHIVE";
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--cyan);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+.experience__label .caption-box {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  border-color: var(--crimson);
+  box-shadow: 6px 7px 0 var(--ink), 10px 11px 0 rgba(53, 214, 232, 0.45);
+}
+.experience__label .caption-box {
+  position: relative;
+  border-color: var(--crimson);
+  box-shadow: 6px 7px 0 var(--ink), 10px 11px 0 rgba(53, 214, 232, 0.45);
+}
+.experience__label .caption-box::after {
+  content: "01—03";
+  position: absolute;
+  right: -2px;
+  bottom: -1.9rem;
+  padding: 0.22rem 0.45rem;
+  background: var(--crimson);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  transform: rotate(1.6deg);
+}
+
+.experience__stage > .misprint {
+  background:
+    repeating-linear-gradient(
+      112deg,
+      transparent 0 38px,
+      rgba(53, 214, 232, 0.1) 39px 40px,
+      transparent 41px 80px
+    ),
+    radial-gradient(circle, rgba(225, 79, 255, 0.55) 1px, transparent 1.3px);
+  background-size: auto, 11px 11px;
+  mix-blend-mode: screen;
+}
+.experience__stage > .halftone::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 48%,
+    transparent 0deg 8deg,
+    rgba(243, 235, 221, 0.035) 8.3deg 8.8deg,
+    transparent 9deg 18deg
+  );
+  opacity: 0.45;
+}
+
+/* Desktop keeps each experience eyebrow on one readable line. */
+@media (min-width: 769px) {
+  .experience .panel__eyebrow .caption-box {
+    white-space: nowrap;
+  }
+}
+
+/* Mobile keeps the archive label clear of the stacked content */
+@media (max-width: 768px) {
+  .experience__label {
+    top: clamp(6.5rem, 15vh, 9rem);
+    left: 1rem;
+    right: auto;
+    max-width: calc(100% - 2rem);
+  }
+  .experience__label::before {
+    font-size: 0.46rem;
+    letter-spacing: 0.08em;
+  }
+  .experience__label .caption-box {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .experience .exp-panel--01 {
+    padding-top: clamp(9rem, 20vh, 12rem);
+  }
+  .experience .exp-panel--01 .panel__frame {
+    margin-top: 0;
+  }
 }
 
 /* ---- oversized background text ---- */
@@ -1352,6 +1620,7 @@ a { color: inherit; text-decoration: none; }
   }
 
   .experience__video { object-fit: cover; background: var(--ink); }
+
   .exp-panel--01, .exp-panel--02, .exp-panel--03 {
     justify-content: center;
     padding-left: 0;
@@ -1404,10 +1673,573 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ==========================================================================
-   OUTRO / CONTACT
+   ACT IV — PROJECTS
    ========================================================================== */
-.contact {
+.projects { position: relative; }
+
+.projects__stage {
   position: relative;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+  contain: layout style;
+  isolation: isolate;
+}
+
+/* Cinematic vignette — draws the eye toward Spider-Man in the centre */
+.projects__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 90% 85% at 50% 42%,
+      transparent 18%,
+      rgba(12, 10, 18, 0.2) 35%,
+      rgba(12, 10, 18, 0.6) 60%,
+      rgba(12, 10, 18, 0.94) 100%
+    );
+  mix-blend-mode: multiply;
+}
+
+/* Spider-Man spotlight — brightens the centre so the hero figure pops */
+.projects__stage > .projects__spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 45% at 50% 40%,
+    rgba(225, 79, 255, 0.08) 0%,
+    rgba(194, 43, 58, 0.04) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Comic-style colour wash — red/blue gradient for Spider-Man mood */
+.projects__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(194, 43, 58, 0.14) 0%,
+      transparent 35%,
+      transparent 65%,
+      rgba(53, 214, 232, 0.1) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 10, 18, 0.35) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(12, 10, 18, 0.55) 100%
+    );
+  mix-blend-mode: screen;
+}
+
+.projects__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  /* Cinematic colour grade: richer shadows, punchier highlights, Spider-Man pops */
+  filter: contrast(1.1) saturate(1.2) brightness(0.92);
+  transition: filter 1.2s var(--ease-out);
+}
+
+/* Freeze treatment remains above the cinematic spotlight but below cards */
+.projects__stage > .projects__spotlight {
+  z-index: 1;
+}
+.projects__stage > .halftone,
+.projects__stage > .misprint {
+  z-index: 4;
+}
+.projects__stage > .flash {
+  z-index: 6;
+}
+
+/* Project section label — editorial poster treatment */
+.projects__label {
+  position: absolute;
+  z-index: 8;
+  top: clamp(4.5rem, 8vh, 6rem);
+  left: clamp(1.2rem, 4vw, 4rem);
+  right: auto;
+  width: max-content;
+  filter: drop-shadow(5px 6px 0 rgba(12, 10, 18, 0.9));
+}
+.projects__label::before {
+  content: "SPIDER-VERSE // PROJECT ARCHIVE";
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--cyan);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+.projects__label .caption-box {
+  position: relative;
+  border-color: var(--crimson);
+  box-shadow: 6px 7px 0 var(--ink), 10px 11px 0 rgba(53, 214, 232, 0.45);
+}
+.projects__label .caption-box::after {
+  content: "01—05";
+  position: absolute;
+  right: -2px;
+  bottom: -1.9rem;
+  padding: 0.22rem 0.45rem;
+  background: var(--crimson);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  transform: rotate(1.6deg);
+}
+
+/* Mobile keeps the project archive label clear of the moving belt. */
+@media (max-width: 768px) {
+  .projects__label {
+    top: clamp(6.5rem, 15vh, 9rem);
+    left: 1rem;
+    right: auto;
+    max-width: calc(100% - 2rem);
+  }
+  .projects__label::before {
+    font-size: 0.46rem;
+    letter-spacing: 0.08em;
+  }
+  .projects__label .caption-box {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+.projects__stage > .halftone {
+  background-size: 9px 9px;
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+.projects__stage > .misprint {
+  background:
+    repeating-linear-gradient(
+      112deg,
+      transparent 0 38px,
+      rgba(53, 214, 232, 0.1) 39px 40px,
+      transparent 41px 80px
+    ),
+    radial-gradient(circle, rgba(225, 79, 255, 0.55) 1px, transparent 1.3px);
+  background-size: auto, 11px 11px;
+  mix-blend-mode: screen;
+}
+
+/* faint comic rays behind the centre subject */
+.projects__stage > .halftone::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 48%,
+    transparent 0deg 8deg,
+    rgba(243, 235, 221, 0.035) 8.3deg 8.8deg,
+    transparent 9deg 18deg
+  );
+  opacity: 0.45;
+}
+
+/* ---- PROJECT CARDS — one visible card, kept to safe outer zones ---- */
+.pj-card {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  font-family: var(--font-body);
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem clamp(1rem, 3vw, 3rem);
+}
+/* Alternate upper/lower outer zones; center stays open for Spider-Man. */
+.pj-card--01 { justify-content: flex-start; align-items: center; padding-left: clamp(2rem, 8vw, 10rem); }
+.pj-card--02 { justify-content: flex-end; align-items: flex-start; padding-top: clamp(6rem, 13vh, 8rem); }
+.pj-card--03 { justify-content: flex-start; align-items: flex-end; padding-bottom: clamp(4.5rem, 10vh, 7rem); }
+.pj-card--04 { justify-content: flex-end; align-items: flex-end; padding-bottom: clamp(4.5rem, 10vh, 7rem); }
+.pj-card--05 { justify-content: center; align-items: center; }
+
+.pj-card__frame {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+  width: min(500px, 36vw);
+  max-height: min(68vh, 620px);
+  background:
+    linear-gradient(135deg, rgba(194, 43, 58, 0.2), transparent 28%),
+    linear-gradient(315deg, rgba(225, 79, 255, 0.12), transparent 30%),
+    rgba(12, 10, 18, 0.94);
+  border: 3px solid var(--paper);
+  box-shadow: 10px 12px 0 rgba(12, 10, 18, 0.9),
+              10px 12px 0 3px var(--venom),
+              0 0 34px rgba(225, 79, 255, 0.22);
+  backdrop-filter: blur(5px);
+  transform: rotate(-1deg);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+.pj-card__frame::before,
+.pj-card__frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+.pj-card__frame::before {
+  inset: 0;
+  opacity: 0.22;
+  background-image: radial-gradient(circle, var(--paper) 1px, transparent 1.4px);
+  background-size: 8px 8px;
+  mix-blend-mode: screen;
+}
+.pj-card__frame::after {
+  width: 140%;
+  height: 2px;
+  top: 31%;
+  left: -20%;
+  background: linear-gradient(90deg, transparent, var(--crimson), var(--venom), transparent);
+  box-shadow: 0 70px 0 rgba(53, 214, 232, 0.38);
+  transform: rotate(-7deg);
+  opacity: 0.7;
+}
+.pj-card__frame:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.015) !important;
+  box-shadow: 14px 18px 0 rgba(12, 10, 18, 0.9),
+              14px 18px 0 3px var(--crimson),
+              0 0 46px rgba(225, 79, 255, 0.35);
+}
+
+.pj-card__img { width: 100%; height: 180px; overflow: hidden; border-bottom: 3px solid var(--paper); position: relative; }
+.pj-card__img::after {
+  content: "RM NEW SAUNG EMA // CASE 01";
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.65rem;
+  padding: 0.3rem 0.5rem;
+  color: var(--paper);
+  background: rgba(12, 10, 18, 0.82);
+  border-left: 3px solid var(--crimson);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.pj-card--02 .pj-card__img::after {
+  content: "PADELAZO // CASE 02";
+}
+.pj-card--03 .pj-card__img::after {
+  content: "OISHII // CASE 03";
+}
+.pj-card--04 .pj-card__img::after {
+  content: "BOOTHALDI // CASE 04";
+}
+.pj-card--05 .pj-card__img::after {
+  content: "ALDI HANMI DELIGHTS // CASE 05";
+}
+.pj-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out), filter 0.6s var(--ease-out); }
+.pj-card__frame:hover .pj-card__img img { transform: scale(1.07); filter: saturate(1.12) contrast(1.04); }
+.pj-card__body { position: relative; z-index: 4; padding: 1.3rem 1.5rem 1.5rem; }
+.pj-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  text-shadow: 3px 3px 0 var(--crimson);
+  white-space: normal;
+  letter-spacing: 0.02em;
+}
+.pj-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(243, 235, 221, 0.94);
+  margin-bottom: 0.6rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.pj-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 700; font-size: 0.78rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--amber); border-bottom: 2px solid var(--amber);
+  padding-bottom: 0.15rem;
+  transition: color 0.4s var(--ease-out), border-color 0.4s var(--ease-out),
+              text-shadow 0.4s var(--ease-out);
+}
+.pj-card__cta:hover { color: var(--venom); border-color: var(--venom); text-shadow: 0 0 18px rgba(225, 79, 255, 0.55); }
+
+/* ---- Spider-Man themed decorations on card 01 ---- */
+.pj-card--01 .pj-card__frame {
+  transform: rotate(-1.5deg);
+  border-color: var(--crimson);
+  box-shadow: 12px 14px 0 rgba(12, 10, 18, 0.9),
+              12px 14px 0 3px var(--crimson),
+              0 0 28px rgba(194, 43, 58, 0.28);
+}
+.pj-card--01 .pj-card__frame:hover {
+  box-shadow: 16px 20px 0 rgba(12, 10, 18, 0.9),
+              16px 20px 0 3px var(--venom),
+              0 0 46px rgba(225, 79, 255, 0.35);
+}
+
+/* Spider-Man title accent */
+.pj-card--01 .pj-card__title {
+  text-shadow: 3px 3px 0 var(--crimson),
+               -1px -1px 0 rgba(225, 79, 255, 0.4);
+}
+
+/* Web-thread decoration on the left edge of card 01 */
+.pj-card__spider {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.65;
+}
+.pj-card__spider-web {
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  width: 110px;
+  height: 110px;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      transparent 0deg 18deg,
+      rgba(243, 235, 221, 0.14) 18deg 19deg,
+      transparent 19deg 36deg
+    );
+  border-radius: 50%;
+  opacity: 0.55;
+  transform: rotate(12deg);
+}
+.pj-card__spider-web::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 235, 221, 0.12);
+  box-shadow:
+    inset 0 0 0 12px transparent,
+    inset 0 0 0 13px rgba(243, 235, 221, 0.06),
+    inset 0 0 0 24px transparent,
+    inset 0 0 0 25px rgba(243, 235, 221, 0.04);
+}
+.pj-card--01 .pj-card__frame { transform: rotate(-1deg); }
+.pj-card--02 .pj-card__frame { transform: rotate(1deg); }
+.pj-card--03 .pj-card__frame { transform: rotate(-1deg); }
+.pj-card--04 .pj-card__frame { transform: rotate(1deg); }
+.pj-card--05 .pj-card__frame { transform: rotate(-1deg); }
+
+/* Mobile overrides must follow the desktop Projects block. */
+@media (max-width: 768px) {
+  .projects__stage { overflow: visible; height: auto; }
+  .projects__video { position: sticky; top: 0; height: 100svh; object-fit: cover; }
+  .pj-card {
+    position: relative;
+    inset: auto;
+    min-height: 88svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10svh 1rem;
+    z-index: 5;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .pj-card__frame {
+    width: min(92vw, 440px);
+    max-height: 74svh;
+    overflow-y: auto;
+    transform: rotate(-0.7deg);
+  }
+  .pj-card--01 {
+    padding-top: clamp(9rem, 20vh, 12rem);
+  }
+  .pj-card--01 .pj-card__frame {
+    border-color: var(--paper);
+    box-shadow: 10px 12px 0 rgba(12, 10, 18, 0.9),
+                10px 12px 0 3px var(--venom);
+  }
+  .pj-card__img { height: 170px; }
+  .pj-card__img::after { font-size: 0.52rem; left: 0.5rem; bottom: 0.5rem; }
+  .pj-card__spider-web { width: 80px; height: 80px; top: -18px; left: -18px; }
+  .pj-card__body { padding: 1rem 1.2rem 1.2rem; }
+  .pj-card__title { font-size: clamp(1.4rem, 7vw, 2rem); }
+  .pj-card__desc { font-size: 0.82rem; line-height: 1.55; }
+  .pj-card__cta { font-size: 0.78rem; }
+}
+
+/* ==========================================================================
+   ACT V — CERTIFICATE ARCHIVE
+   ========================================================================== */
+.projects-next {
+  position: relative;
+  background: var(--ink);
+}
+.projects-next__stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+}
+.projects-next__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 85% at 50% 42%, transparent 18%, rgba(12, 10, 18, 0.18) 38%, rgba(12, 10, 18, 0.72) 78%, rgba(12, 10, 18, 0.94) 100%),
+    linear-gradient(135deg, rgba(194, 43, 58, 0.14), transparent 38%, rgba(53, 214, 232, 0.1));
+  mix-blend-mode: multiply;
+}
+.projects-next__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  filter: contrast(1.08) saturate(1.16) brightness(0.86);
+}
+.projects-next__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(12, 10, 18, 0.78), transparent 52%, rgba(12, 10, 18, 0.48)), linear-gradient(180deg, rgba(12, 10, 18, 0.42), transparent 34%, rgba(12, 10, 18, 0.76));
+}
+.projects-next__stage > .halftone { z-index: 4; background-size: 9px 9px; opacity: 0; mix-blend-mode: multiply; }
+.projects-next__stage > .misprint { z-index: 4; opacity: 0; background: repeating-linear-gradient(112deg, transparent 0 38px, rgba(53, 214, 232, 0.1) 39px 40px, transparent 41px 80px), radial-gradient(circle, rgba(225, 79, 255, 0.55) 1px, transparent 1.3px); background-size: auto, 11px 11px; mix-blend-mode: screen; }
+.projects-next__stage > .flash { z-index: 7; }
+.projects-next__label { position: absolute; z-index: 8; top: clamp(4.5rem, 8vh, 6rem); left: clamp(1.2rem, 4vw, 4rem); display: grid; gap: 0.45rem; filter: drop-shadow(5px 6px 0 rgba(12, 10, 18, 0.9)); }
+.projects-next__label small { color: var(--cyan); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.2em; }
+.projects-next__label .caption-box { border-color: var(--crimson); box-shadow: 6px 7px 0 var(--ink), 10px 11px 0 rgba(53, 214, 232, 0.45); }
+.projects-next__label .caption-box::after { content: "01—03"; position: absolute; right: -2px; bottom: -1.9rem; padding: 0.22rem 0.45rem; background: var(--crimson); color: var(--paper); border: 2px solid var(--ink); font-size: 0.58rem; letter-spacing: 0.16em; transform: rotate(1.6deg); }
+.projects-next__cards { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.projects-next__card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 5.5rem clamp(1rem, 3vw, 3rem);
+  color: var(--paper);
+}
+/* Keep the centre of the footage clear so Spider-Man remains the focal point. */
+.projects-next__card--uept {
+  justify-content: flex-start;
+  padding-top: clamp(10rem, 20vh, 12rem);
+  padding-left: clamp(2rem, 8vw, 10rem);
+}
+.projects-next__card:nth-child(2) { justify-content: flex-start; align-items: flex-end; padding-top: clamp(6rem, 15vh, 9rem); padding-right: clamp(2rem, 8vw, 10rem); }
+.projects-next__card:nth-child(3) { justify-content: flex-end; align-items: flex-start; padding-left: clamp(2rem, 10vw, 12rem); padding-bottom: clamp(3rem, 7vh, 5rem); }
+.projects-next__card > * { pointer-events: auto; }
+.projects-next__card-body,
+.projects-next__card-image { position: relative; z-index: 4; }
+.projects-next__card { font-family: var(--font-body); }
+.projects-next__card > .projects-next__card-frame {
+  position: relative;
+  width: min(360px, 29vw);
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(194, 43, 58, 0.2), transparent 28%), linear-gradient(315deg, rgba(225, 79, 255, 0.12), transparent 30%), rgba(12, 10, 18, 0.94);
+  border: 3px solid var(--paper);
+  box-shadow: 10px 12px 0 rgba(12, 10, 18, 0.9), 10px 12px 0 3px var(--venom), 0 0 34px rgba(225, 79, 255, 0.22);
+  backdrop-filter: blur(5px);
+}
+.projects-next__card-body,
+.projects-next__card-image { position: relative; z-index: 4; }
+.projects-next__card-image { height: auto; overflow: hidden; border: 0; background: transparent; }
+.projects-next__card--uept .projects-next__card-image { height: auto; background: rgba(243, 235, 221, 0.06); }
+.projects-next__card--uept .projects-next__card-image img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; padding: 0; background: transparent; }
+.projects-next__card:nth-child(2) .projects-next__card-body { padding: 1.2rem 1.4rem 1.35rem; }
+.projects-next__card:nth-child(2) h3 { font-size: clamp(1rem, 1.55vw, 1.35rem); line-height: 1.12; }
+.projects-next__card:nth-child(3) h3 { font-size: clamp(1rem, 1.55vw, 1.35rem); line-height: 1.12; }
+.projects-next__card:nth-child(3) p { font-size: clamp(0.68rem, 0.78vw, 0.78rem); line-height: 1.5; text-align: justify; }
+.projects-next__card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out), filter 0.6s var(--ease-out); }
+.projects-next__card:hover .projects-next__card-image img { transform: scale(1.07); filter: saturate(1.12) contrast(1.04); }
+.projects-next__card-body { padding: 1.2rem 1.4rem 1.35rem; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+.projects-next__card-body::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.2; background-image: radial-gradient(circle, var(--paper) 1px, transparent 1.4px); background-size: 8px 8px; mix-blend-mode: screen; }
+.projects-next__card-body > * { position: relative; z-index: 1; }
+.projects-next__index { display: block; margin-bottom: 0.6rem; color: var(--amber); font-family: var(--font-display); font-size: clamp(0.56rem, 0.8vw, 0.72rem); letter-spacing: 0.1em; line-height: 1.15; }
+.projects-next__card h3 { margin-bottom: 0.65rem; font-family: var(--font-display); font-size: clamp(1.15rem, 1.8vw, 1.55rem); line-height: 1.08; letter-spacing: 0.01em; text-shadow: 3px 3px 0 var(--crimson); }
+.projects-next__card p { margin-bottom: 0.85rem; font-size: clamp(0.68rem, 0.8vw, 0.78rem); line-height: 1.48; color: rgba(243, 235, 221, 0.96); }
+.projects-next__meta { display: flex; align-items: baseline; gap: 0.8rem; margin: 0.15rem 0 0.7rem; padding: 0.45rem 0.65rem; border-left: 3px solid var(--amber); background: rgba(243, 235, 221, 0.08); }
+.projects-next__meta strong { color: var(--amber); font-family: var(--font-display); font-size: clamp(0.88rem, 1.2vw, 1.1rem); letter-spacing: 0.04em; }
+.projects-next__meta span { color: rgba(243, 235, 221, 0.78); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; }
+.projects-next__description { margin-bottom: 0; font-size: clamp(0.66rem, 0.76vw, 0.74rem) !important; line-height: 1.5 !important; text-align: justify; }
+.projects-next__description em { color: var(--paper); font-style: normal; font-weight: 700; }
+.projects-next__date { color: rgba(243, 235, 221, 0.68); font-size: 0.9em; letter-spacing: 0.04em; }
+.projects-next__card a { display: inline-flex; color: var(--amber); border-bottom: 2px solid var(--amber); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; }
+.projects-next__card a:hover, .projects-next__card a:focus-visible { color: var(--venom); border-color: var(--venom); }
+.projects-next__card a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .projects-next__card > .projects-next__card-image,
+  .projects-next__card > .projects-next__card-body { width: min(390px, 42vw); }
+}
+@media (max-width: 768px) {
+  .projects-next__stage { min-height: 100svh; overflow: visible; }
+  .projects-next__video { position: sticky; top: 0; height: 100svh; object-position: 50% 45%; }
+  .projects-next__label { top: clamp(6rem, 14vh, 8rem); left: 1rem; max-width: calc(100% - 2rem); }
+  .projects-next__label small { font-size: 0.46rem; letter-spacing: 0.1em; }
+  .projects-next__label .caption-box { font-size: 0.62rem; letter-spacing: 0.06em; }
+  .projects-next__cards { position: relative; inset: auto; display: grid; gap: 0; padding: 17rem 1rem 4rem; pointer-events: none; }
+  .projects-next__card,
+  .projects-next__card:nth-child(2),
+  .projects-next__card:nth-child(3) { position: relative; inset: auto; min-height: 88svh; width: 100%; display: flex; align-items: center; justify-content: center; padding: 8rem 0 4rem; pointer-events: none; }
+  .projects-next__card > .projects-next__card-frame { width: min(92vw, 420px); }
+  .projects-next__card-image { height: auto; }
+  .projects-next__card--uept .projects-next__card-image { height: auto; }
+  .projects-next__card--uept .projects-next__card-image img { height: auto; object-fit: contain; }
+  .projects-next__card--uept .projects-next__card-body { background: transparent; }
+  .projects-next__card--uept .projects-next__index { font-size: 0.62rem; }
+  .projects-next__card--uept h3 { font-size: clamp(1rem, 5vw, 1.35rem); }
+  .projects-next__card--uept .projects-next__description { font-size: 0.78rem !important; line-height: 1.5 !important; }
+  .projects-next__card--uept .projects-next__meta { margin-bottom: 0.55rem; }
+  .projects-next__card--uept .projects-next__meta strong { font-size: 0.95rem; }
+  .projects-next__card--uept .projects-next__meta span { font-size: 0.58rem; }
+  .projects-next__card-body { margin-left: 0; padding: 1rem 1.1rem 1.2rem; }
+  .projects-next__card:nth-child(2) { justify-content: center; align-items: center; padding-top: 8rem; padding-right: 0; }
+  .projects-next__card:nth-child(3) { justify-content: center; align-items: center; padding-left: 0; padding-bottom: 4rem; }
+
+  .projects-next__card-body { margin-left: 0; padding: 1rem 1.1rem 1.2rem; }
+  .projects-next__card h3 { font-size: clamp(1.2rem, 6vw, 1.7rem); line-height: 1.08; }
+  .projects-next__card p { font-size: 0.86rem; line-height: 1.58; }
+  .projects-next__card a { font-size: 0.74rem; }
+  .projects-next__card > * { pointer-events: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-next__card { visibility: visible; position: relative; inset: auto; min-height: 0; padding: 2rem 1rem; display: grid; justify-content: center; }
+  .projects-next__cards { position: relative; display: grid; padding: 10rem 0 2rem; }
+  .projects-next__card > .projects-next__card-image, .projects-next__card > .projects-next__card-body { width: min(92vw, 420px); }
+}
+.contact {
   min-height: 90vh;
   display: grid; place-content: center; place-items: center;
   gap: 1.6rem;

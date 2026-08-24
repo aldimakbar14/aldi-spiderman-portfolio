@@ -15,6 +15,8 @@ const isMobile = matchMedia("(max-width: 820px)").matches;
 const heroVideo = document.getElementById("heroVideo");
 const allVideo  = document.getElementById("allVideo");
 const expVideo  = document.getElementById("expVideo");
+const projVideo = document.getElementById("projVideo");
+const projectsNextVideo = document.getElementById("projectsNextVideo");
 
 /* --------------------------------------------------------------------------
    MISSION MAP — single source of truth for Act II.
@@ -46,7 +48,34 @@ const EXP_SEGMENTS = [
   { p: [0.90, 1.00], t: [16.00, 23.30] },            // outro → contact (16-23.3 detik)
 ];
 
-/* Piecewise-linear scroll-progress → video-time */
+/* --------------------------------------------------------------------------
+   PROJ SEGMENTS — slow, smooth card reveals over the Spiderman reel.
+   629 frames @ 30fps ≈ 21s video. Longer transitions = smoother scroll.
+   Freeze-frames land on the best action poses (rooftop, swing, dive).
+   -------------------------------------------------------------------------- */
+const PROJ_SEGMENTS = [
+  { p: [0.00, 0.08], t: [0.00, 3.00] },
+  { p: [0.08, 0.24], t: [3.00, 3.00], card: 0 },
+  { p: [0.24, 0.35], t: [3.00, 5.00] },
+  { p: [0.35, 0.50], t: [5.00, 5.00], card: 1 },
+  { p: [0.50, 0.60], t: [5.00, 11.70] },
+  { p: [0.60, 0.73], t: [11.70, 11.70], card: 2 },
+  { p: [0.73, 0.82], t: [11.70, 16.00] },
+  { p: [0.82, 0.91], t: [16.00, 16.00], card: 3 },
+  { p: [0.91, 0.96], t: [16.00, 18.70] },
+  { p: [0.96, 1.00], t: [18.70, 18.70], card: 4 },
+];
+
+const NEXT_PROJECT_SEGMENTS = [
+  { p: [0.00, 0.12], t: [0.00, 3.80] },
+  { p: [0.12, 0.34], t: [3.80, 3.80], card: 0 },
+  { p: [0.34, 0.46], t: [3.80, 7.60] },
+  { p: [0.46, 0.68], t: [7.60, 7.60], card: 1 },
+  { p: [0.68, 0.80], t: [7.60, 11.40] },
+  { p: [0.80, 0.94], t: [11.40, 11.40], card: 2 },
+  { p: [0.94, 1.00], t: [11.40, 19.15] },
+];
+
 function videoTimeAt(progress, segments = SEGMENTS) {
   for (const s of segments) {
     if (progress <= s.p[1] || s === segments[segments.length - 1]) {
@@ -114,6 +143,32 @@ const loader = document.getElementById("loader");
 const loaderBar = document.getElementById("loaderBar");
 const loaderPct = document.getElementById("loaderPct");
 
+function setupLazyVideos() {
+  const videos = [...document.querySelectorAll("video[data-src]")];
+  if (!videos.length) return;
+
+  const load = (video) => {
+    if (video.src) return;
+    video.src = video.dataset.src;
+    video.load();
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach(load);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, instance) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      load(entry.target);
+      instance.unobserve(entry.target);
+    });
+  }, { rootMargin: "1200px 0px" });
+
+  videos.forEach((video) => observer.observe(video));
+}
+
 function trackLoading(videos, onDone) {
   let shown = 0;
   const targets = videos.map(() => 0);
@@ -161,7 +216,8 @@ function boot() {
 if (prefersReduced) {
   loader.remove(); // static comic — no engine needed
 } else {
-  trackLoading([heroVideo, allVideo, expVideo], boot);
+  setupLazyVideos();
+  trackLoading([heroVideo].filter(Boolean), boot);
 }
 
 /* ==========================================================================
@@ -219,15 +275,18 @@ function initExperience() {
     scrollTrigger: { start: 0, end: "max", scrub: 0.9, invalidateOnRefresh: true },
   });
 
-  /* ---- marquee belt: a real marquee. The track loops endlessly
-     (6 identical spans → one-span shift wraps seamlessly), and scroll
-     velocity kicks the loop faster / flips it when scrolling back up. ---- */
-  const marquee = gsap.to("#beltTrack", {
-    xPercent: -100 / 6,
+  /* ---- marquee belts: each track moves continuously on its own. The
+     repeated spans make one full-span shift wrap seamlessly. ---- */
+  const marquees = [
+    ...document.querySelectorAll("#beltTrack, [id=\"beltTrackWhite\"], #beltTrackCertificate"),
+  ].map((track) => gsap.to(track, {
+    xPercent: -100 / track.children.length,
     ease: "none",
     duration: 14,
     repeat: -1,
-  });
+  }));
+
+  /* Scrolling can add energy, but never pauses the baseline movement. */
   let marqueeSettle;
   let lastMarqueeBoost = 0;
   ScrollTrigger.create({
@@ -237,45 +296,23 @@ function initExperience() {
       const now = performance.now();
       if (now - lastMarqueeBoost < 60) return;
       lastMarqueeBoost = now;
-      const boost = gsap.utils.clamp(-4, 6, 1 + self.getVelocity() / 250);
+      const boost = gsap.utils.clamp(0.65, 3, 1 + Math.abs(self.getVelocity()) / 250);
       marqueeSettle?.kill();
-      marquee.timeScale(boost);
-      marqueeSettle = gsap.to(marquee, { timeScale: 1, duration: 1.4, ease: "power2.out" });
+      marquees.forEach((marquee) => marquee.timeScale(boost));
+      marqueeSettle = gsap.to(marquees, { timeScale: 1, duration: 1.4, ease: "power2.out" });
     },
   });
-
-  /* ---- white marquee belt: same scroll-boost behavior ---- */
-  const beltTrackWhite = document.getElementById("beltTrackWhite");
-  if (beltTrackWhite) {
-    const marqueeW = gsap.to(beltTrackWhite, {
-      xPercent: -100 / 6,
-      ease: "none",
-      duration: 14,
-      repeat: -1,
-    });
-    let marqueeSettleW;
-    let lastMarqueeBoostW = 0;
-    ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate(self) {
-        const now = performance.now();
-        if (now - lastMarqueeBoostW < 60) return;
-        lastMarqueeBoostW = now;
-        const boost = gsap.utils.clamp(-4, 6, 1 + self.getVelocity() / 250);
-        marqueeSettleW?.kill();
-        marqueeW.timeScale(boost);
-        marqueeSettleW = gsap.to(marqueeW, { timeScale: 1, duration: 1.4, ease: "power2.out" });
-      },
-    });
-  }
 
   buildHero();
   const missionsST = isMobile ? (buildMissionsMobile(), null) : buildMissionsDesktop();
   const experienceST = isMobile ? (buildExperienceMobile(), null) : buildExperienceDesktop();
+  const projectsST = isMobile ? (buildProjectsMobile(), null) : buildProjectsDesktop();
+  const nextProjectsST = isMobile
+    ? (buildNextProjectsMobile(), null)
+    : buildNextProjectsDesktop();
   buildContact();
   buildMicroInteractions(lenis);
-  if (missionsST) buildRail(lenis, missionsST, experienceST);
+  if (missionsST) buildRail(lenis, missionsST, experienceST, projectsST);
 
   // re-measure once media + fonts have real sizes
   addEventListener("load", () => ScrollTrigger.refresh());
@@ -620,27 +657,257 @@ function buildExperienceMobile() {
 }
 
 /* ==========================================================================
-   STORY RAIL — right-edge section indicator with smooth jumps
+   ACT IV — PROJECTS (desktop: pinned video + staggered card reveals)
+   Video scrubs slowly; cards stagger in from offscreen with rotation,
+   landing on positions that avoid the centre of the frame.
    ========================================================================== */
-function buildRail(lenis, missionsST, experienceST) {
+function buildProjectsDesktop() {
+  const projVideo = document.getElementById("projVideo");
+  if (!projVideo) return null;
+  const scrub = new Scrubber(projVideo, 0.12);
+  const cards = gsap.utils.toArray(".projects .pj-card");
+  const firstTime = videoTimeAt(0, PROJ_SEGMENTS);
+  scrub.current = scrub.target = firstTime;
+  projVideo.currentTime = firstTime;
+
+  /* Each card gets its own timeline — effects (halftone, misprint) are
+     INSIDE the timeline, exactly like Mission 01/02/03, so they reverse
+     automatically with the card. Only the freeze-flash is external. */
+  const cardAngles = [-4, 4, 3, -4, -3];
+  const cardTls = cards.map((card, i) => {
+    const frame = card.querySelector(".pj-card__frame");
+    const chars = card.querySelectorAll(".pj-card__title .char");
+    const extras = card.querySelectorAll(".pj-card__desc, .pj-card__cta");
+
+    const tl = gsap.timeline({ paused: true });
+    tl.set(card, { visibility: "visible" })
+      // Effects — tied to card lifecycle (like missions)
+      .to("#projHalftone", { opacity: 0.50, duration: 0.8, ease: "power2.out" }, 0)
+      .to("#projMisprint",  { opacity: 0.35, duration: 0.8, ease: "power2.out" }, 0.08)
+      // Card frame entrance
+      .fromTo(frame,
+        { y: 90, rotate: cardAngles[i], autoAlpha: 0 },
+        { y: 0, rotate: 0, autoAlpha: 1, duration: 1.2, ease: "power3.out" }, 0.15)
+      // Title chars
+      .fromTo(Array.from(chars), {
+        yPercent: 110, autoAlpha: 0,
+      }, {
+        yPercent: 0, autoAlpha: 1, stagger: { each: 0.03 }, duration: 0.9, ease: "power3.out",
+      }, 0.3)
+      // Description + CTA
+      .fromTo(Array.from(extras), {
+        y: 26, autoAlpha: 0,
+      }, {
+        y: 0, autoAlpha: 1, stagger: 0.06, duration: 0.85, ease: "power2.out",
+      }, 0.45);
+
+    // On reverse complete → reset effects + hide card
+    tl.eventCallback("onReverseComplete", () => {
+      gsap.set(card, { visibility: "hidden" });
+      gsap.set("#projHalftone", { opacity: 0 });
+      gsap.set("#projMisprint",  { opacity: 0 });
+    });
+
+    return tl;
+  });
+
+  // Hide all cards before first trigger
+  gsap.set(cards, { visibility: "hidden" });
+
+  const freezeFired = PROJ_SEGMENTS.map(() => false);
+
+  return ScrollTrigger.create({
+    trigger: "#projects",
+    start: "top top",
+    end: () => "+=" + innerHeight * 9,
+    pin: "#projectsStage",
+    scrub: true,
+    invalidateOnRefresh: true,
+    onUpdate(self) {
+      const p = self.progress;
+      scrub.set(videoTimeAt(p, PROJ_SEGMENTS));
+
+      PROJ_SEGMENTS.forEach((seg, i) => {
+        if (seg.card === undefined) return;
+        const inside = p >= seg.p[0] && p < seg.p[1];
+        const tl = cardTls[seg.card];
+
+        if (inside) {
+          if (!freezeFired[i]) {
+            freezeFired[i] = true;
+            // Force-hide all OTHER cards instantly (like missions do)
+            cardTls.forEach((other, j) => {
+              if (j !== seg.card && other.progress() > 0) {
+                other.pause(0);
+                gsap.set(cards[j], { visibility: "hidden" });
+              }
+            });
+            flash("#projFlash"); // white freeze-flash (instant, outside timeline)
+          }
+          if (tl.progress() === 0 && !tl.isActive()) tl.play();
+        } else {
+          freezeFired[i] = false;
+          if (tl.progress() > 0 && !tl.isActive()) tl.reverse();
+        }
+      });
+    },
+  });
+}
+
+/* ==========================================================================
+   ACT IV — PROJECTS (mobile: sticky video + sequential cards)
+   ========================================================================== */
+function buildProjectsMobile() {
+  const projVideo = document.getElementById("projVideo");
+  if (!projVideo) return;
+  const cards = gsap.utils.toArray(".projects .pj-card");
+  let playToken = 0;
+  projVideo.currentTime = 0;
+  function playSegment(from, to) {
+    const token = ++playToken;
+    projVideo.currentTime = from;
+    projVideo.play().catch(() => {});
+    const check = () => {
+      if (token !== playToken) return;
+      if (projVideo.currentTime >= to) { projVideo.pause(); return; }
+      requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  }
+  const stops = PROJ_SEGMENTS.filter((s) => s.card !== undefined).map((s) => s.t[0]);
+  cards.forEach((card, i) => {
+    gsap.from(card.querySelector(".pj-card__frame"), {
+      y: 70, autoAlpha: 0, rotate: -4, duration: 1.1, ease: "power3.out",
+      scrollTrigger: { trigger: card, start: "top 72%" },
+    });
+    ScrollTrigger.create({ trigger: card, start: "top 90%",
+      onEnter: () => playSegment(i === 0 ? 0 : stops[i - 1], stops[i]) });
+    ScrollTrigger.create({ trigger: card, start: "top 60%", end: "bottom 40%",
+      onToggle: ({ isActive }) => {
+        gsap.to("#projHalftone", { opacity: isActive ? 0.45 : 0, duration: 0.6 });
+        gsap.to("#projMisprint", { opacity: isActive ? 0.3 : 0, duration: 0.6 });
+      },
+    });
+  });
+}
+
+
+/* ==========================================================================
+   ACT V — CERTIFICATE ARCHIVE
+   ========================================================================== */
+function buildNextProjectsDesktop() {
+  if (!projectsNextVideo) return null;
+  const scrub = new Scrubber(projectsNextVideo, 0.14);
+  const cards = gsap.utils.toArray(".projects-next__card");
+  const angles = [-4, 4, -3];
+  const firstTime = videoTimeAt(0, NEXT_PROJECT_SEGMENTS);
+  scrub.current = scrub.target = firstTime;
+  projectsNextVideo.currentTime = firstTime;
+
+  const cardTls = cards.map((card, i) => {
+    const tl = gsap.timeline({ paused: true });
+    tl.set(card, { visibility: "visible" })
+      .to("#certHalftone", { opacity: 0.50, duration: 0.8, ease: "power2.out" }, 0)
+      .to("#certMisprint", { opacity: 0.35, duration: 0.8, ease: "power2.out" }, 0.08)
+      .fromTo(card, { y: 90, rotate: angles[i], autoAlpha: 0 }, { y: 0, rotate: 0, autoAlpha: 1, duration: 1.2, ease: "power3.out" }, 0.15)
+      .from(card.querySelectorAll(".projects-next__card-image, h3"), { y: 26, autoAlpha: 0, stagger: 0.06, duration: 0.85, ease: "power3.out" }, 0.3)
+      .from(card.querySelectorAll(".projects-next__index, .projects-next__card-body p, .projects-next__card-body a"), { y: 26, autoAlpha: 0, stagger: 0.06, duration: 0.85, ease: "power2.out" }, 0.48);
+    tl.eventCallback("onReverseComplete", () => gsap.set(card, { visibility: "hidden" }));
+    return tl;
+  });
+  gsap.set(cards, { visibility: "hidden" });
+  gsap.set("#certHalftone, #certMisprint", { opacity: 0 });
+
+  return ScrollTrigger.create({
+    trigger: "#projects-next",
+    start: "top top",
+    end: () => "+=" + innerHeight * 6,
+    pin: "#projectsNextStage",
+    scrub: true,
+    invalidateOnRefresh: true,
+    onUpdate(self) {
+      const p = self.progress;
+      scrub.set(videoTimeAt(p, NEXT_PROJECT_SEGMENTS));
+      const activeSegment = NEXT_PROJECT_SEGMENTS.find((segment) => segment.card !== undefined && p >= segment.p[0] && p < segment.p[1]);
+      const activeCard = activeSegment ? activeSegment.card : -1;
+      cardTls.forEach((tl, i) => {
+        if (i === activeCard) {
+          if (tl.progress() === 0 && !tl.isActive()) {
+            cardTls.forEach((other, j) => {
+              if (j !== i && other.progress() > 0) {
+                other.pause(0);
+                gsap.set(cards[j], { visibility: "hidden" });
+              }
+            });
+            tl.play();
+            flash("#certFlash");
+          }
+        } else if (tl.progress() > 0 && !tl.isActive()) {
+          tl.reverse();
+        }
+      });
+    },
+  });
+}
+
+function buildNextProjectsMobile() {
+  if (!projectsNextVideo) return;
+  const cards = gsap.utils.toArray(".projects-next__card");
+  const stops = [0, 6.4, 12.8];
+  let token = 0;
+  const playTo = (from, to) => {
+    const current = ++token;
+    projectsNextVideo.currentTime = from;
+    projectsNextVideo.play().catch(() => {});
+    const check = () => {
+      if (current !== token) return;
+      if (projectsNextVideo.currentTime >= to) {
+        projectsNextVideo.pause();
+        return;
+      }
+      requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  };
+  cards.forEach((card, i) => {
+    gsap.fromTo(card, { autoAlpha: 0, y: 40 }, {
+      autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out",
+      scrollTrigger: { trigger: card, start: "top 78%" },
+    });
+    ScrollTrigger.create({
+      trigger: card,
+      start: "top 88%",
+      onEnter: () => playTo(stops[i], stops[i] + 6.2),
+    });
+  });
+}
+
+function buildRail(lenis, missionsST, experienceST, projectsST) {
   const dots = gsap.utils.toArray(".rail__dot");
   const plateaus = SEGMENTS.filter((s) => s.panel !== undefined);
   const expPlateaus = EXP_SEGMENTS.filter((s) => s.panel !== undefined);
   const missionLen = () => missionsST.end - missionsST.start;
   const expLen = () => experienceST ? experienceST.end - experienceST.start : innerHeight * 7;
+  const projLen = () => projectsST ? projectsST.end - projectsST.start : innerHeight * 9;
   const contactTop = () => document.getElementById("contact").getBoundingClientRect().top + window.scrollY;
   const experienceTop = () => document.getElementById("experience").getBoundingClientRect().top + window.scrollY;
+  const projectsTop = () => document.getElementById("projects").getBoundingClientRect().top + window.scrollY;
+  const certificatesTop = () => document.getElementById("projects-next").getBoundingClientRect().top + window.scrollY;
 
   const targets = () => [
     0,
     ...plateaus.map((s) => missionsST.start + missionLen() * ((s.p[0] + s.p[1]) / 2)),
     experienceTop() + expLen() * 0.5,
+    projectsTop() + projLen() * 0.5,
+    certificatesTop(),
     contactTop(),
   ];
   const thresholds = () => [
     0,
     ...plateaus.map((s) => missionsST.start + missionLen() * s.p[0]),
     experienceTop() - innerHeight * 0.5,
+    projectsTop() - innerHeight * 0.5,
+    certificatesTop() - innerHeight * 0.5,
     contactTop() - innerHeight * 0.5,
   ];
   dots.forEach((dot, i) => dot.addEventListener("click", () => lenis.scrollTo(targets()[i], { duration: 1.8 })));
