@@ -1,3 +1,14 @@
 .vercel/
 .vercel
 node_modules/
+
+# Source footage, extracted frames, and local working copies not used by the site
+/All-Sections-Video.mp4
+/Hero-Section-Video.mp4
+/Post Malone, Swae Lee - Sunflower (Spider-Man_ Into the Spider-Verse) (Official Video).mp3
+/experience/
+/proyek/
+/proyek 2/
+/*-original.mp4
+assets/video/experience-scrub-new.mp4
+assets/video/experience-scrub-compressed.mp4
